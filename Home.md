@@ -273,9 +273,95 @@ Existen dos tipos de destructores pueden ser públicos o privados, según si se 
  - Si es público se llama desde cualquier parte del programa para destruir el objeto.
  - Si es privado no se permite la destrucción del objeto por el usuario.
 
-
-
 ## Funciones miembro
+
+Función miembro es aquella que está declarada en ámbito de clase. Son similares a las funciones habituales, con la salvedad de que el compilador realizara el proceso de **Decoración de nombre** (Name Mangling en inglés): Cambiará el nombre de la función añadiendo un identificador de la clase en la que está declarada, pudiendo incluir caracteres especiales o identificadores numéricos. Este proceso es invisible al programador. Además, las funciones miembro reciben implícitamente un parámetro adicional: El puntero this, que referencia al objeto que ejecuta la función.
+
+Las funciones miembro se invocan accediendo primero al objeto al cual refieren, con la sintaxis: _myobject.mymemberfunction()_, esto es un claro ejemplo de una función miembro.
+
+Caso especial es el de las funciones miembro estáticas. A pesar de que son declaradas dentro de la clase, con el uso de la palabra clave static no recibirán el puntero this. Gracias a esto no es necesario crear ninguna instancia de la clase para llamar a esta función, sin embargo, solo se podrá acceder a los miembros estáticos de la clase dado que estos no están asociados al objeto sino al tipo. La sintaxis para llamar a esta función estática es _mytype::mystaticmember(). _
+
 ## Plantillas
+
+Las plantillas son el mecanismo de C++ para implantar el paradigma de la programación genérica. Permiten que una clase o función trabaje con tipos de datos abstractos, especificándose más adelante cuales son los que se quieren usar. Por ejemplo, es posible construir un vector genérico que pueda contener cualquier tipo de estructura de datos. De esta forma se pueden declarar objetos de la clase de este vector que contengan enteros, flotantes, polígonos, figuras, fichas de personal, etc
+
+La declaración de una plantilla se realiza anteponiendo la declaración template <typename A,....> a la declaración de la estructura (clase, estructura o función) desead
+
+```
+template <typename T>
+T max(const T &x, const T &y) {
+  return (x > y) ? x : y; //si x > y, retorna x, sino retorna y
+}
+```
+
+La función max() es un ejemplo de programación genérica, y dados dos parámetros de un tipo T (que puede ser int, long, float, double, etc.) devolverá el mayor de ellos (usando el operador >). Al ejecutar la función con parámetros de un cierto tipo, el compilador intentará "calzar" la plantilla a ese tipo de datos, o bien generará un mensaje de error si fracasa en ese proceso. 
+
 ## Herencia
+
+Existen varios tipos de `herencia` entre clases en el lenguaje de programación C++. Estos son: 
+
+**Herencia simple**
+La herencia en C++ es un mecanismo de abstracción creado para poder facilitar y mejorar el diseño de las clases de un programa. Con ella se pueden crear nuevas clases a partir de clases ya hechas, siempre y cuando tengan un tipo de relación especial.
+
+En la herencia, las clases derivadas "heredan" los datos y las funciones miembro de las clases base, pudiendo las clases derivadas redefinir estos comportamientos (polimorfismo) y añadir comportamientos nuevos propios de las clases derivadas. Para no romper el principio de encapsulamiento (ocultar datos cuyo conocimiento no es necesario para el uso de las clases), se proporciona un nuevo modo de visibilidad de los datos/funciones: "protected". Cualquier cosa que tenga visibilidad protected se comportará como pública en la clase Base y en las que componen la jerarquía de herencia, y como privada en las clases que NO sean de la jerarquía de la herencia.
+
+Antes de utilizar la herencia, nos tenemos que hacer una pregunta, y si tiene sentido, podemos intentar usar esta jerarquía: Si la frase <claseB> ES-UN <claseA> tiene sentido, entonces estamos ante un posible caso de herencia donde clase A será la clase base y clase B la derivada.
+
+Ejemplo: clases Barco, Acorazado, Carguero, etc. Un Acorazado ES-UN Barco, un Carguero ES-UN Barco, un Trasatlántico ES-UN Barco, etc. 
+
+En este ejemplo tendríamos las cosas generales de un Barco (en C++) 
+
+```
+class Barco {
+   protected:
+     char* nombre;
+     float peso;
+   public:
+     //Constructores y demás funciones básicas de barco
+};
+```
+y ahora las características de las clases derivadas, podrían (a la vez que heredan las de barco) añadir cosas propias del subtipo de barco que vamos a crear, por ejemplo: 
+
+```
+class Carguero: public Barco { // Esta es la manera de especificar que hereda de Barco
+    private:
+       float carga;
+    //El resto de cosas
+};
+
+class Acorazado: public Barco {
+    private:
+       int numeroArmas;
+       int Soldados;
+       // El resto de cosas
+};
+```
+**Herencia múltiple**
+
+La `herencia múltiple` es el mecanismo que permite al programador hacer clases derivadas a partir, no de una sola clase base, sino de varias. Para entender esto mejor, pongamos un ejemplo: Cuando ves a quien te atiende en una tienda, como persona que es, podrás suponer que puede hablar, comer, andar, pero, por otro lado, como empleado que es, también podrás suponer que tiene un jefe, que puede cobrarte dinero por la compra, que puede devolverte el cambio, etc. Si esto lo trasladamos a la programación sería herencia múltiple (clase empleado_tienda): 
+
+```
+class Persona {
+ ...
+  Hablar();
+  Caminar();
+ ...
+};
+
+class Empleado {
+  Persona jefe;
+  int sueldo;
+  Cobrar();
+ ...
+};
+
+class EmpleadoTienda: public Persona, Empleado {
+ ...
+  AlmacenarStock();
+  ComprobarExistencias();
+ ...
+};
+```
+
+
 
