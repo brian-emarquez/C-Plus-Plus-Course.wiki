@@ -12,11 +12,6 @@ El nombre "C++" fue propuesto por Rick Mascitti en el año 1983, cuando el lengu
 
 # indice
 
-<!-- Table of contents generated with DocToc: https://github.com/thlorenz/doctoc -->
-<!-- START doctoc generated TOC please keep comment here to allow auto update -->
-<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-
-
 - [Características de C++](#onboarding-strawberry)
 - [Ejemplos](#open-source-design)
 - [Tipos de datos](#suggested-workflow)
@@ -24,13 +19,19 @@ El nombre "C++" fue propuesto por Rick Mascitti en el año 1983, cuando el lengu
   - [Wchar_t](#suggested-software)
   - [La palabra reservada "void"](#suggested-software)
   - [La palabra "NULL"](#suggested-software)
-- [Organization](#organization)
-  - [Pages and artboards](#pages-and-artboards)
-- [Git](#git)
-  - [Commits](#commits)
-  - [Large Files Storage](#large-files-storage)
+- [Principios](#organization)
+- [El concepto de clase](#organization)
+  - [Constructores](#pages-and-artboards)
+  - [Destructores](#pages-and-artboards)
+  - [Funciones miembro](#pages-and-artboards)
+  - [Plantillas](#pages-and-artboards)
+  - [Herencia](#pages-and-artboards)
 
-<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
+
+
+
+
 
 ## Onboarding :strawberry:
 
