@@ -21,9 +21,9 @@ C ++ development environment
 - [Ejemplo](#Ejemplo)
 - [Tipos de datos](#Tipos-de-datos)
   - [Tamaños asociados](#Tamaños-asociados)
-  - [Wchar_t](#suggested-software)
-  - [La palabra reservada "void"](#suggested-software)
-  - [La palabra "NULL"](#suggested-software)
+  - [Wchar_t](#Wchar_t)
+  - [La palabra reservada - void](#La-palabra-reservada-void)
+  - [La palabra "NULL"](#La-palabra-NULL)
 - [Principios](#organization)
 - [El concepto de clase](#organization)
   - [Constructores](#pages-and-artboards)
@@ -97,3 +97,36 @@ Tamaños de tipos primitivos bajo i386 (GCC)
 | `int`                                 | Enteros.                   |
 | `float`                               | Números en coma flotante.  |
 | `double`                              | Booleanos.                 |
+
+## Wchar_t
+Para la versión del estándar que se publicó en 1998, se decidió añadir el tipo de dato wchar_t, que permite el uso de caracteres [UNICODE](https://es.wikipedia.org/wiki/Unicode), a diferencia del tradicional char, que contempla simplemente al código de caracteres ASCII extendido. A su vez, se ha definido para la mayoría de las funciones y clases, tanto de C como de C++, una versión para trabajar con wchar_t, donde usualmente se prefija el carácter w al nombre de la función (en ocasiones el carácter es un infijo). Por ejemplo: 
+
+- `strcpy - wstrcpy`
+- `std::string - std::wstring`
+- `std::cout - std::wcout`
+
+Cabe resaltar que en C se define `wchar_t` como: 
+`typedef unsigned short wchar_t;`
+
+## La palabra reservada void
+La palabra reservada void define en C++ el concepto de no existencia o no atribución de un tipo en una variable o declaración. Es decir, una función declarada como void no devolverá ningún valor. Esta palabra reservada también puede usarse para indicar que una función no recibe parámetros, como en la siguiente declaración: 
+
+```int funcion (void);```
+
+Aunque la tendencia actual es la de no colocar la palabra "void".
+Además se utiliza para determinar que una función no retorna un valor, como en: 
+
+```void funcion (int parametro);```
+
+Cabe destacar que void no es un tipo. Una función como la declarada anteriormente no puede retornar un valor por medio de return: la palabra clave va sola. No es posible una declaración del tipo:
+
+```void t; //Está mal```
+
+En este sentido, void se comporta de forma ligeramente diferente a como lo hace en C, especialmente en cuanto a su significado en declaraciones y prototipos de funciones.
+Sin embargo, la forma especial void * indica que el tipo de datos es un puntero. Por ejemplo: 
+
+```void *memoria;```
+
+Indica que memoria es un puntero a alguna parte, donde se guarda información de algún tipo. El programador es responsable de definir estos "algún", eliminando toda ambigüedad. Una ventaja de la declaración "void *" es que puede representar a la vez varios tipos de datos, dependiendo de la operación de cast escogida. La memoria que hemos apuntado en alguna parte, en el ejemplo anterior, bien podría almacenar un entero, un flotante, una cadena de texto o un programa, o combinaciones de estos. Es responsabilidad del programador recordar qué tipo de datos hay y garantizar el acceso adecuado. 
+
+## La palabra NULL
