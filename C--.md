@@ -10,17 +10,20 @@ El nombre "C++" fue propuesto por Rick Mascitti en el año 1983, cuando el lengu
 
 ---
 
-# Contribution guidelines
+# indice
 
 <!-- Table of contents generated with DocToc: https://github.com/thlorenz/doctoc -->
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 
 
-- [Onboarding :strawberry:](#onboarding-strawberry)
-  - [Open Source Design](#open-source-design)
-  - [Suggested workflow](#suggested-workflow)
-  - [Suggested Software](#suggested-software)
+- [Características de C++](#onboarding-strawberry)
+- [Ejemplos](#open-source-design)
+- [Tipos de datos](#suggested-workflow)
+  - [Tamaños asociados](#suggested-software)
+  - [Wchar_t](#suggested-software)
+  - [La palabra reservada "void"](#suggested-software)
+  - [La palabra "NULL"](#suggested-software)
 - [Organization](#organization)
   - [Pages and artboards](#pages-and-artboards)
 - [Git](#git)
