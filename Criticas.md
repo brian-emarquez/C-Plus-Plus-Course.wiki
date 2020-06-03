@@ -1,0 +1,3 @@
+A pesar de su adopción generalizada, muchos programadores han criticado el lenguaje C ++, incluyendo Linus Torvalds,​ Richard Stallman, y Ken Thompson.6​ Los problemas incluyen una falta de reflexión o recolector de basura, tiempos de compilación lentos, perceived feature creep,​ y mensajes de error detallados, particularmente de la metaprogramación de plantilla.8
+
+Para evitar los problemas que existen en C ++, y para aumentar la productividad,​ algunas personas sugieren lenguajes alternativos más recientes que C ++, como D, Go, Rust y Vala.10​
