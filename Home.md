@@ -1,1 +1,117 @@
-Welcome to the C-Plus-Plus-Course wiki!
+
+C++ es un lenguaje de programación diseñado en 1979 por Bjarne Stroustrup. La intención de su creación fue extender al lenguaje de programación C mecanismos que permiten la manipulación de objetos. En ese sentido, desde el punto de vista de los lenguajes orientados a objetos, el C++ es un lenguaje híbrido.
+
+Posteriormente se añadieron facilidades de programación genérica, que se sumaron a los paradigmas de programación estructurada y programación orientada a objetos. Por esto se suele decir que el C++ es un lenguaje de programación multiparadigma.
+
+Actualmente existe un estándar, denominado ISO C++, al que se han adherido la mayoría de los fabricantes de compiladores más modernos. Existen también algunos intérpretes, tales como ROOT.
+
+El nombre "C++" fue propuesto por Rick Mascitti en el año 1983, cuando el lenguaje fue utilizado por primera vez fuera de un laboratorio científico. Antes se había usado el nombre "C con clases". En C++, la expresión "C++" significa "incremento de C" y se refiere a que C++ es una extensión de C.
+
+---
+
+# indice
+
+- [Características de C++](#onboarding-strawberry)
+- [Ejemplos](#open-source-design)
+- [Tipos de datos](#suggested-workflow)
+  - [Tamaños asociados](#suggested-software)
+  - [Wchar_t](#suggested-software)
+  - [La palabra reservada "void"](#suggested-software)
+  - [La palabra "NULL"](#suggested-software)
+- [Principios](#organization)
+- [El concepto de clase](#organization)
+  - [Constructores](#pages-and-artboards)
+  - [Destructores](#pages-and-artboards)
+  - [Funciones miembro](#pages-and-artboards)
+  - [Plantillas](#pages-and-artboards)
+  - [Herencia](#pages-and-artboards)
+
+
+
+
+
+
+
+## Onboarding :strawberry:
+
+Everyone can contribute to PeerTube's design. Anyone who influences what the design becomes is the designer. This includes developers, PMs, even corporate legal. All are the designers.<sup>[1](https://twitter.com/jmspool/status/836955987860914176)</sup>
+
+The project is still low on resources and no dedicated design team has been established, nor a dedicated design repository − yet. We are trying to get you to speed nonetheless, and make communication between design-literate and code-literate people as easy as possible.
+
+### Open Source Design
+
+We care about [Open Source Design](http://opensourcedesign.net/goals/), and Open Design in general. Making the design process open is an important thing for us, as interfaces too can greatly impact the resulting software, in bad or good.
+
+It implies putting your files in the open and iterating to modify it with others until consensus. More specifically, it means dividing a given design problem in manageable parts, and track them [in public](issue-link) for us to help :smiley:.
+
+You might want to read some more here, although these are just hints:
+- http://opendesignkit.org/process/
+
+### Suggested workflow
+
+1. See what you think about is being tackled by others on the [issue tracker](issue-link)
+1. Think of using pen & paper. High-end software isn't the goal. Design is.
+<!-- 1. [Fork this project][fork-link] to your personal namespace. Or don't: it's just a suggested skeleton project to help you get started and structure your proposal. -->
+1. Create a repository from your fork.
+   - Be very descriptive of the changes you've made. The reviewer will have to manually merge them, which means they have to be aware of even the smallest changes as they could be easy to miss.
+1. Create an issue on [PeerTube's repository](issue-link).
+   - Please use this [issue template](https://gist.github.com/rigelk/3350ba0670a9b7fab9a3df08a1de6367).
+   - Mention _only one_ of the maintainers to review.
+   - The issue will ultimately be edited/closed as the changes need to be converted to integration/code tasks.
+1. High-five yourself and go brew some :coffee: while you wait for the review(s). Thanks! :raised_hands:
+
+### Suggested Software
+
+Again, think of using [paper & pencil first](http://alistapart.com/article/paperprototyping).
+
+We recommend first and foremost open source software such as [Inkscape](https://inkscape.org/en/) or [Pencil](http://pencil.evolus.vn/) (a few others: [mockup tools](https://mastodon.social/@jancborchardt/100746840345081751) and [design tools](http://opensourcedesign.net/resources/#design-tools)), but at the same time we know most of them are behind popular software for web design workflows. You can use any design software that's available to you. Just make sure to include editable exports (SVG, PDF, EPS) along with your source files.
+
+## Organization
+
+### Pages and artboards
+
+In terms of organization method, use the one that best suits you. However, if
+you think the file is becoming too complex, consider organizing it with different
+pages and/or artboards. For example, pages can be different issues and artboards can be
+different states. Remember to follow the [naming guidelines](#naming).
+
+See the [Files and folders](#files-and-folders) section for naming and
+organizing Sketch files.
+
+## Git
+
+Git is hard: screwing up is easy, and figuring out how to fix your mistakes is
+sometimes almost impossible. Yet that's one of the best tool to deal with heterogeneous groups of people (you!) coming from all over the world. It brings structure to chaos.
+
+Begin by [learning git interactively](https://try.github.io/), or with [a video](https://git-scm.com/videos). There is also that [dead simple site explaining it](http://rogerdudler.github.io/git-guide/). Or the verbose [official documentation of Git](https://git-scm.com/doc). Tons of ways, really.
+
+Here are some more links and tips to help you
+along! :v:
+
+- Revert your changes to a file and make it as if you never touched it: `git checkout FILEPATH/FILE`
+- If you already did a commit but want to uncommit those changes (before pushing): `git reset HEAD^`
+- If you feel you screwed up some more, there is the infamous [Dang it git!](http://dangitgit.com/) site, and don't be afraid to ask us.
+
+Don't forget the section about `git-lfs`. Large files as graphics sources slow down Git, and need that special plugin to be dealt with.
+
+### Commits
+
+Commiting changes is the action to bundle the changes you've made in a set that can be shared with others. Of course some rules apply to that step, and good practices too that can help you do more with commits:
+
+- Write a [good commit message](https://chris.beams.io/posts/git-commit/)
+- Install the [Git hook][git-hooks] that automates adding issue/merge request IDs to commit messages:
+   - At the root of the repository, run `ln -s ../../hooks/prepare-commit-msg .git/hooks/prepare-commit-msg`. This will keep your local Git hook up-to-date.
+   - Once installed, every time you commit, the hook will add the issues and merge requests IDs found on the staged files (and their folders) to the commit message body (e.g. `PeerTube-webui#1337` or `ux-research!1337`).
+   - It only works if you follow the naming pattern described in the [Files and folders](#files-and-folders) section.
+   - These references automatically create a commit note in the corresponding issue/merge request, making it easy for other people to contribute and fork the design (especially important if someone is out-of-office).
+
+### Large Files Storage
+
+Sketch files or PSDs can be huge, and well above what Git is made for (files way under 100MB). But fear not, Git Large File Storage (LFS) replaces large files such as audio samples, videos, datasets, and graphics with text pointers inside Git, while storing the file contents on a remote server.
+
+However, you need to set it up. A tutorial can be found on [GitHub's site](https://git-lfs.github.com/).
+
+[fork-link]: https://github.com/Chocobozzz/PeerTube/#fork-destination-box
+[issue-link]: https://github.com/Chocobozzz/PeerTube/labels/ui
+[framer]: https://framer.com
+[git-hooks]: https://git-scm.com/docs/githooks
